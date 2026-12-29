@@ -528,6 +528,14 @@ class SPEC2017(Target):
 			# xalancbmk has a bug that requires -fdelayed-template-parsing to bypass (see online)
                         "PORTABILITY": ["-DSPEC_LINUX", "-fdelayed-template-parsing"],
                     },
+                    # SPEC's Example-clang-llvm-linux-x86.cfg flags (blender
+                    # assumes unsigned char, see HAVE_UNSIGNED_CHAR), plus
+                    # _DEFAULT_SOURCE: -std=c99 hides POSIX declarations
+                    # (strdup, kill) and clang >= 16 rejects implicit ones.
+                    "526.blender_r": {
+                        "CPORTABILITY": ["-funsigned-char", "-D_DEFAULT_SOURCE"],
+                        "CXXPORTABILITY": ["-D__BOOL_DEFINED"],
+                    },
                     "502.gcc_r,602.gcc_s=peak": {
                         "LDOPTIMIZE": ["-z", "muldefs"],
                     },
